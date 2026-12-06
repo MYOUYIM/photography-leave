@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f4">
+  <meta name="description" content="摄影社团活动公假登记">
+  <title>摄影社团 · 公假登记</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="摄影社团公假登记首页">
+      <span class="brand-mark">P</span>
+      <span><strong>摄影社团</strong><small>团委社团部 · 活动公假登记</small></span>
+    </a>
+    <span class="header-tag">活动登记平台</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">PHOTOGRAPHY CLUB / LEAVE REGISTRATION</p>
+      <h1>活动公假登记</h1>
+      <p class="intro-copy">请参与本次活动的成员填写信息。提交成功后，系统将自动更新登记人数。</p>
+    </section>
+
+    <section class="progress-card" aria-live="polite">
+      <div class="progress-top">
+        <div>
+          <p class="muted-label">本次活动 · 已完成提交</p>
+          <div class="count-line"><strong id="submitted-count">—</strong><span id="expected-count"></span></div>
+        </div>
+        <span id="live-status" class="status-pill">正在连接</span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <div class="progress-bottom"><span id="progress-caption">等待活动信息</span><span id="remaining-count"></span></div>
+    </section>
+
+    <section class="event-card">
+      <div class="section-heading"><span class="section-index">01</span><h2>活动信息</h2></div>
+      <div id="event-details" class="event-details">
+        <p class="empty-state">尚未发布正在登记的活动。</p>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <div class="section-heading"><span class="section-index">02</span><h2>成员登记</h2></div>
+      <form id="registration-form">
+        <label>姓名<input id="member-name" name="name" maxlength="30" autocomplete="name" placeholder="请输入真实姓名" required></label>
+        <label>班级<input id="member-class" name="class_name" maxlength="40" placeholder="例如：25级电气自动化1班" required></label>
+        <button id="submit-button" type="submit" disabled>提交登记</button>
+        <p class="form-hint">同一场活动中，同一姓名与班级只能登记一次。请核对信息后提交。</p>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <details class="admin-panel" id="admin-panel">
+      <summary>负责人入口</summary>
+      <div class="admin-content">
+        <form id="login-form" class="admin-login">
+          <label>管理账号<input id="admin-email" type="email" autocomplete="username" placeholder="管理员邮箱" required></label>
+          <label>密码<input id="admin-password" type="password" autocomplete="current-password" placeholder="管理员密码" required></label>
+          <button type="submit" class="secondary-button">登录管理端</button>
+        </form>
+        <div id="admin-view" hidden>
+          <div class="admin-toolbar">
+            <h3>当前活动提交名单</h3>
+            <div class="toolbar-actions"><button id="export-button" class="secondary-button" type="button">导出 CSV</button><button id="logout-button" class="text-button" type="button">退出</button></div>
+          </div>
+          <p id="admin-summary" class="admin-summary"></p>
+          <div class="table-wrap">
+            <table><thead><tr><th>姓名</th><th>班级</th><th>提交时间</th></tr></thead><tbody id="submission-rows"><tr><td colspan="3">暂无数据</td></tr></tbody></table>
+          </div>
+          <div class="new-event">
+            <h3>发布下一场活动</h3>
+            <form id="event-form" class="event-form">
+              <label>活动名称<input id="new-title" maxlength="100" placeholder="例如：校园摄影采风" required></label>
+              <div class="form-grid">
+                <label>活动日期<input id="new-date" type="date" required></label>
+                <label>预计参加人数<input id="new-expected" type="number" min="1" max="500" placeholder="可不填"></label>
+                <label>开始时间<input id="new-start" type="time"></label>
+                <label>结束时间<input id="new-end" type="time"></label>
+              </div>
+              <label>活动地点<input id="new-location" maxlength="120" placeholder="可不填"></label>
+              <button type="submit">发布并启用本次活动</button>
+            </form>
+            <p class="form-hint">发布新活动后，旧活动将自动停止接收登记，历史数据仍保留。</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer><span>摄影社团 · 团委社团部</span><span>请按实际活动安排完成登记</span></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
